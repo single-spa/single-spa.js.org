@@ -1,4 +1,4 @@
-import React, { Fragment, useContext, useEffect, useState } from "react";
+import React, { Fragment } from "react";
 import classnames from "classnames";
 
 import Link from "@docusaurus/Link";
@@ -10,23 +10,10 @@ function Footer() {
   const { siteConfig = {} } = context;
   const { themeConfig = {} } = siteConfig;
   const { footer } = themeConfig;
-  const [showWorkshopBanner, setShowWorkshopBanner] = useState(() =>
-    typeof localStorage !== "undefined"
-      ? localStorage.getItem("hide-workshop-banner") !== "true"
-      : false,
-  );
 
   if (!footer) {
     return null;
   }
-
-  useEffect(() => {
-    if (showWorkshopBanner) {
-      localStorage.removeItem("hide-workshop-banner");
-    } else {
-      localStorage.setItem("hide-workshop-banner", true);
-    }
-  }, [showWorkshopBanner]);
 
   const { copyright, links = [], logo } = footer;
 
@@ -117,27 +104,6 @@ function Footer() {
             Originally developed at <a href="https://getcanopy.com">Canopy</a>
           </div>
           {copyright && copyright}
-          {showWorkshopBanner && (
-            <div className="footer__banner">
-              <div>Official single-spa educational courses!</div>
-              <div className="footer__banner--actions">
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setShowWorkshopBanner(false)}
-                >
-                  Dismiss
-                </div>
-                <a
-                  href="https://single-spa-workshop.com"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  single-spa workshop
-                </a>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </footer>
