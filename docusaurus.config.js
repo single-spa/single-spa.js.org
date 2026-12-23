@@ -41,19 +41,6 @@ module.exports = {
       style: "dark",
       links: [
         {
-          title: "Courses",
-          items: [
-            {
-              label: "Single-Spa Workshop",
-              to: "https://single-spa-workshop.com",
-            },
-            {
-              label: "Microfrontend Fundamentals",
-              to: "https://single-spa-workshop.com",
-            },
-          ],
-        },
-        {
           title: "Docs",
           items: [
             {
@@ -142,7 +129,6 @@ module.exports = {
         },
         { to: "docs/faq/", label: "FAQ" },
         { to: "docs/", label: "Docs" },
-        { to: "https://single-spa-workshop.com", label: "Courses" },
         { to: "help/", label: "Help" },
         { to: "blog/", label: "Blog" },
         { href: "https://opencollective.com/single-spa", label: "Donate" },
